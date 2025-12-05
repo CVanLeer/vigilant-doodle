@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# Media Pipeline App Launcher
+# This script is executed when the app is double-clicked
+
+# Open Terminal and run the pipeline with browser auto-open
+osascript <<EOF
+tell application "Terminal"
+    activate
+    do script "cd '$HOME/chris-apps/yt-dlp-gui' && ./yt-dlp pipeline & sleep 3 && open 'http://localhost:7861'"
+end tell
+EOF
