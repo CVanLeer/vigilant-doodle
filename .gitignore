@@ -1,0 +1,166 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+.python-version
+
+# Poetry
+poetry.lock
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Environments
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Media files (keep them local)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.flv
+*.wmv
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.aac
+*.ogg
+*.wma
+
+# Model caches
+models/
+.cache/
+*.pth
+*.pt
+*.onnx
+*.pb
+
+# Gradio
+gradio_cached_examples/
+flagged/
+*.gradio
+
+# yt-dlp
+*.part
+*.ytdl
+*.info.json
+*.temp
+*.tmp
+
+# Whisper
+*.srt
+*.vtt
+*.txt
+*.json
+
+# Output directories
+Downloads/
+transcripts/
+output/
+temp/
+
+# Logs
+*.log
+logs/
+
+# Config files with credentials
+credentials.json
+config.ini
+secrets.yaml
+secrets.json
+
+# Backup files
+*.backup
+*.bak
+*.orig
+
+# macOS app bundles (for development)
+*.app/Contents/MacOS/
+*.app/Contents/Resources/
+
+# PyInstaller
+*.spec
+*.manifest
+
+# Node (if any JS components)
+node_modules/
+
+# Other
+.python-version
+.pyenv/

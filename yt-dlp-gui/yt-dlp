@@ -1,0 +1,170 @@
+#!/bin/bash
+
+# YT-DLP GUI Launcher with Auto-Environment Management
+# Usage: ./yt-dlp [command]
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+cd "$SCRIPT_DIR"
+
+# Colors for output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+# Function to print colored messages
+print_status() {
+    echo -e "${GREEN}✓${NC} $1"
+}
+
+print_error() {
+    echo -e "${RED}✗${NC} $1"
+}
+
+print_info() {
+    echo -e "${YELLOW}→${NC} $1"
+}
+
+# Function to check and activate environment
+activate_env() {
+    # Check for Poetry first (preferred)
+    if [ -f "pyproject.toml" ] && command -v poetry &> /dev/null; then
+        print_status "Using Poetry environment"
+
+        # Check if dependencies are installed
+        if ! poetry run python -c "import gradio" 2>/dev/null; then
+            print_info "Installing dependencies with Poetry..."
+            # Use pip for torch due to platform issues
+            poetry run pip install torch 2>/dev/null || true
+            poetry run pip install yt-dlp openai-whisper gradio pydub ffmpeg-python
+            # Downgrade NumPy for compatibility
+            poetry run pip install "numpy<2.0" --force-reinstall -q
+        fi
+
+        poetry run python yt_dlp_gui.py
+    # Check for venv
+    elif [ -d ".venv" ]; then
+        print_status "Using virtual environment (.venv)"
+        source .venv/bin/activate
+        python yt_dlp_gui.py
+    # Create venv if nothing exists
+    else
+        print_info "No environment found. Creating virtual environment..."
+        python3 -m venv .venv
+        source .venv/bin/activate
+
+        # Install dependencies
+        if [ -f "requirements.txt" ]; then
+            print_info "Installing dependencies..."
+            pip install -q -r requirements.txt
+        fi
+
+        python yt_dlp_gui.py
+    fi
+}
+
+# Function to download video
+download() {
+    if [ -z "$1" ]; then
+        print_error "Usage: ./yt-dlp download <url>"
+        exit 1
+    fi
+
+    print_info "Downloading video from $1..."
+    if [ -f "pyproject.toml" ] && command -v poetry &> /dev/null; then
+        poetry run yt-dlp "$1"
+    else
+        yt-dlp "$1"
+    fi
+    print_status "Download complete!"
+}
+
+# Function to transcribe
+transcribe() {
+    if [ -z "$1" ]; then
+        print_error "Usage: ./yt-dlp transcribe <url>"
+        exit 1
+    fi
+
+    print_info "Downloading and transcribing from $1..."
+    if [ -f "pyproject.toml" ] && command -v poetry &> /dev/null; then
+        poetry run python download_transcribe.py "$1"
+    else
+        python download_transcribe.py "$1"
+    fi
+}
+
+# Main command handler
+case "$1" in
+    "")
+        # No arguments - just run the GUI
+        print_status "Starting YT-DLP GUI..."
+        activate_env
+        ;;
+
+    "download")
+        # Download video only
+        download "$2"
+        ;;
+
+    "transcribe")
+        # Download and transcribe
+        transcribe "$2"
+        ;;
+
+    "pipeline")
+        # Run the full pipeline GUI with browser auto-open
+        print_status "Starting Video Pipeline GUI..."
+        ./launch-pipeline.sh
+        ;;
+
+    "install")
+        # Install/update dependencies
+        print_info "Installing dependencies..."
+        if [ -f "pyproject.toml" ] && command -v poetry &> /dev/null; then
+            poetry install
+            poetry run pip install torch
+            poetry run pip install "numpy<2.0" --force-reinstall -q
+        elif [ -f "requirements.txt" ]; then
+            python3 -m venv .venv
+            source .venv/bin/activate
+            pip install -r requirements.txt
+        fi
+        print_status "Dependencies installed!"
+        ;;
+
+    "clean")
+        # Clean up environment
+        print_info "Cleaning up..."
+        rm -rf .venv __pycache__ .cache flagged gradio_cached_examples
+        print_status "Cleanup complete!"
+        ;;
+
+    "help"|"--help"|"-h")
+        echo "YT-DLP GUI Launcher"
+        echo "==================="
+        echo ""
+        echo "Usage: ./yt-dlp [command] [args]"
+        echo ""
+        echo "Commands:"
+        echo "  (none)                 Start the YT-DLP GUI"
+        echo "  pipeline               Start the full Pipeline GUI (recommended)"
+        echo "  download <url>         Download video only"
+        echo "  transcribe <url>       Download and transcribe video"
+        echo "  install                Install/update dependencies"
+        echo "  clean                  Clean up cached files and environment"
+        echo "  help                   Show this help message"
+        echo ""
+        echo "Examples:"
+        echo "  ./yt-dlp                                    # Start the GUI"
+        echo "  ./yt-dlp pipeline                           # Start Pipeline GUI (port 7861)"
+        echo "  ./yt-dlp download https://youtube.com/...   # Download video"
+        echo "  ./yt-dlp transcribe https://youtube.com/... # Download & transcribe"
+        ;;
+
+    *)
+        print_error "Unknown command: $1"
+        echo "Use './yt-dlp help' for usage information"
+        exit 1
+        ;;
+esac

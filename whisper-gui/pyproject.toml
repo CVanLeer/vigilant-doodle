@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "whisper-gui"
+version = "0.1.0"
+description = "A Gradio GUI for OpenAI Whisper transcription"
+authors = ["Chris Van Leer"]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+openai-whisper = "*"
+gradio = "^6.0.0"
+# torch = ">=2.0.0"  # Install separately due to platform issues
+pydub = "*"
+ffmpeg-python = "*"
+
+
+[tool.poetry.scripts]
+whisper-gui = "whisper_gui:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,56 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Poetry
+poetry.lock
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Audio/Video files
+*.mp3
+*.mp4
+*.wav
+*.m4a
+*.flac
+*.avi
+*.mov
+*.webm
+*.mkv
+
+# Model cache
+.cache/
+models/
+
+# Transcripts
+transcripts/
+*.txt
+*.md
+*.srt
+*.vtt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Gradio
+gradio_cached_examples/
+flagged/
+
+# yt-dlp
+*.part
+*.ytdl
+*.info.json
+
+# Config
+.config/
